@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Referee's Deck — Daily Riemannian Geometry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --paper:#F6F8FA; --grid:#E4ECF3; --card:#FFFFFF;
+    --ink:#17233A; --ink-soft:#51607B; --ink-faint:#8B97AC;
+    --crimson:#A32C3B; --crimson-soft:#F5E4E6;
+    --blue:#2F5FA8; --blue-soft:#E4ECF7;
+    --sage:#47795D; --sage-soft:#E4EFE8;
+    --amber:#9A6B22; --amber-soft:#F5EBDB;
+    --rule:#D7DFE9;
+    --serif:'STIX Two Text', Georgia, serif;
+    --sans:'IBM Plex Sans', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{background:var(--paper);}
+  body{
+    font-family:var(--sans); color:var(--ink); min-height:100vh;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, var(--grid) 27px, var(--grid) 28px),
+      repeating-linear-gradient(90deg, transparent, transparent 27px, var(--grid) 27px, var(--grid) 28px),
+      var(--paper);
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:28px 20px 80px;}
+
+  /* ---------- header ---------- */
+  header{margin-bottom:22px;}
+  .eyebrow{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--crimson); font-weight:600;}
+  h1{font-family:var(--serif); font-weight:700; font-size:clamp(28px,5vw,40px); line-height:1.1; margin:6px 0 4px;}
+  .subtitle{color:var(--ink-soft); font-size:15px;}
+  .subtitle em{font-family:var(--serif);}
+
+  .stats{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
+  .stat{
+    background:var(--card); border:1px solid var(--rule); border-radius:6px;
+    padding:8px 14px; min-width:96px;
+  }
+  .stat b{display:block; font-family:var(--serif); font-size:22px; font-weight:700;}
+  .stat span{font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex; gap:0; margin:26px 0 18px; border-bottom:2px solid var(--rule);}
+  .tab{
+    font-family:var(--sans); font-size:14px; font-weight:600; color:var(--ink-soft);
+    background:none; border:none; padding:10px 18px; cursor:pointer;
+    border-bottom:2px solid transparent; margin-bottom:-2px;
+  }
+  .tab[aria-selected="true"]{color:var(--crimson); border-bottom-color:var(--crimson);}
+  .tab:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+
+  /* ---------- index card ---------- */
+  .card{
+    position:relative; background:var(--card); border:1px solid var(--rule);
+    border-radius:8px; padding:26px 28px 26px 44px;
+    box-shadow:0 2px 10px rgba(23,35,58,.06);
+  }
+  .card::before{ /* the ruled index-card margin */
+    content:""; position:absolute; top:0; bottom:0; left:26px;
+    border-left:1px solid var(--crimson); opacity:.55;
+  }
+  .card::after{
+    content:""; position:absolute; top:0; bottom:0; left:30px;
+    border-left:1px solid var(--crimson); opacity:.25;
+  }
+  .badges{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:14px;}
+  .badge{
+    font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+    padding:3px 9px; border-radius:4px;
+  }
+  .badge.def{background:var(--blue-soft); color:var(--blue);}
+  .badge.thm{background:var(--crimson-soft); color:var(--crimson);}
+  .badge.ex {background:var(--sage-soft); color:var(--sage);}
+  .badge.pit{background:var(--amber-soft); color:var(--amber);}
+  .topic{font-size:12px; color:var(--ink-faint);}
+
+  .front{font-family:var(--serif); font-size:21px; line-height:1.45; font-weight:600;}
+  .back{margin-top:18px; padding-top:18px; border-top:1px dashed var(--rule);}
+  .statement{font-family:var(--serif); font-size:17px; line-height:1.7;}
+  .statement p + p{margin-top:10px;}
+  .remark{
+    margin-top:14px; padding:10px 14px; background:var(--paper);
+    border-left:3px solid var(--amber); border-radius:0 4px 4px 0;
+    font-size:14px; line-height:1.6; color:var(--ink-soft);
+  }
+  .remark b{color:var(--amber);}
+  .cite{margin-top:10px; font-size:12px; color:var(--ink-faint); font-style:italic;}
+
+  .reveal-btn{
+    margin-top:20px; font-family:var(--sans); font-weight:600; font-size:15px;
+    background:var(--ink); color:#fff; border:none; border-radius:6px;
+    padding:11px 26px; cursor:pointer;
+  }
+  .reveal-btn:hover{background:#0e1729;}
+  .reveal-btn:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+
+  /* ---------- verdict bar (signature) ---------- */
+  .verdicts{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:22px;}
+  .verdict{
+    background:var(--card); border:1px solid var(--rule); border-radius:6px;
+    padding:10px 6px; cursor:pointer; text-align:center; font-family:var(--sans);
+  }
+  .verdict b{display:block; font-size:13px; font-weight:600;}
+  .verdict span{font-size:11px; color:var(--ink-faint);}
+  .verdict.v0 b{color:var(--crimson);} .verdict.v0:hover{border-color:var(--crimson); background:var(--crimson-soft);}
+  .verdict.v1 b{color:var(--amber);}   .verdict.v1:hover{border-color:var(--amber); background:var(--amber-soft);}
+  .verdict.v2 b{color:var(--blue);}    .verdict.v2:hover{border-color:var(--blue); background:var(--blue-soft);}
+  .verdict.v3 b{color:var(--sage);}    .verdict.v3:hover{border-color:var(--sage); background:var(--sage-soft);}
+  .verdict:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
+
+  .queue-note{margin-top:12px; font-size:13px; color:var(--ink-faint); text-align:center;}
+
+  /* ---------- done state ---------- */
+  .done{
+    text-align:center; padding:56px 24px; background:var(--card);
+    border:1px solid var(--rule); border-radius:8px;
+  }
+  .done h2{font-family:var(--serif); font-size:26px; margin-bottom:8px;}
+  .done p{color:var(--ink-soft); font-size:15px; line-height:1.6;}
+  .done .qed{font-family:var(--serif); font-size:30px; margin-top:16px; color:var(--crimson);}
+
+  /* ---------- library ---------- */
+  .lib-group{margin-bottom:26px;}
+  .lib-group h3{
+    font-family:var(--serif); font-size:19px; font-weight:700;
+    padding-bottom:6px; border-bottom:1px solid var(--rule); margin-bottom:10px;
+  }
+  .lib-item{
+    background:var(--card); border:1px solid var(--rule); border-radius:6px;
+    margin-bottom:8px; overflow:hidden;
+  }
+  .lib-head{
+    width:100%; display:flex; align-items:center; gap:10px; text-align:left;
+    background:none; border:none; padding:12px 16px; cursor:pointer; font-family:var(--sans);
+  }
+  .lib-head:hover{background:var(--paper);}
+  .lib-head:focus-visible{outline:2px solid var(--blue); outline-offset:-2px;}
+  .lib-title{flex:1; font-family:var(--serif); font-size:15.5px; font-weight:600; color:var(--ink);}
+  .lib-state{font-size:11px; color:var(--ink-faint); white-space:nowrap;}
+  .lib-body{padding:4px 18px 16px; border-top:1px dashed var(--rule);}
+  .lib-body .statement{font-size:15.5px;}
+  .lib-body .remark{font-size:13px;}
+
+  footer{margin-top:44px; text-align:center; font-size:12px; color:var(--ink-faint);}
+  footer button{
+    background:none; border:none; color:var(--ink-faint); font-size:12px;
+    text-decoration:underline; cursor:pointer; font-family:var(--sans);
+  }
+
+  .katex{font-size:1.02em;}
+
+  @media (max-width:560px){
+    .card{padding:20px 18px 20px 38px;}
+    .card::before{left:20px;} .card::after{left:24px;}
+    .verdicts{grid-template-columns:repeat(2,1fr);}
+    .front{font-size:18px;} .statement{font-size:15.5px;}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .back{animation:rise .25s ease-out;}
+    @keyframes rise{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Daily revision &middot; spaced repetition</div>
+    <h1>The Referee&rsquo;s Deck</h1>
+    <div class="subtitle">Definitions, theorems, and canonical examples in Riemannian geometry, after Lee&rsquo;s <em>Introduction to Riemannian Manifolds</em>. Grade each card the way you&rsquo;d referee a proof.</div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tab-review" role="tab" aria-selected="true" onclick="setTab('review')">Today&rsquo;s review</button>
+    <button class="tab" id="tab-library" role="tab" aria-selected="false" onclick="setTab('library')">Library</button>
+  </div>
+
+  <main id="main"></main>
+
+  <footer>
+    Progress is saved automatically on this device. <button onclick="resetProgress()">Reset all progress</button>
+  </footer>
+</div>
+
+<script>
+// ============================================================
+// DECK — statements follow Lee's conventions (2nd ed.) where
+// possible. Citations are given at chapter level only, to avoid
+// asserting theorem numbers from memory.
+// R(X,Y)Z = ∇_X∇_Y Z − ∇_Y∇_X Z − ∇_[X,Y] Z ;  Rm(X,Y,Z,W) = ⟨R(X,Y)Z, W⟩
+// ============================================================
+const R = String.raw;
+const DECK = [
+
+// ---------- Connections & geodesics ----------
+{id:"lc", topic:"Connections & geodesics", type:"def",
+ front:R`Define the Levi-Civita connection. Which two properties characterize it uniquely?`,
+ back:R`<p>The Levi-Civita connection is the unique affine connection $\nabla$ on $(M,g)$ that is:</p>
+ <p>(1) <b>compatible with the metric</b>: $X\langle Y,Z\rangle = \langle \nabla_X Y, Z\rangle + \langle Y, \nabla_X Z\rangle$;</p>
+ <p>(2) <b>symmetric (torsion-free)</b>: $\nabla_X Y - \nabla_Y X = [X,Y]$.</p>
+ <p>Existence and uniqueness follow from the Koszul formula:
+ $$2\langle \nabla_X Y, Z\rangle = X\langle Y,Z\rangle + Y\langle Z,X\rangle - Z\langle X,Y\rangle - \langle X,[Y,Z]\rangle + \langle Y,[Z,X]\rangle + \langle Z,[X,Y]\rangle.$$</p>`,
+ remark:R`This is the <b>Fundamental Theorem of Riemannian Geometry</b>. Everything downstream — geodesics, curvature, Jacobi fields — is defined relative to this connection.`,
+ cite:"Lee, Ch. 5"},
+
+{id:"geo", topic:"Connections & geodesics", type:"def",
+ front:R`Define a geodesic. What is the geodesic equation in coordinates, and why do geodesics have constant speed?`,
+ back:R`<p>A curve $\gamma$ is a <b>geodesic</b> if its velocity is parallel along itself: $D_t \gamma' = 0$. In coordinates:
+ $$\ddot{x}^k + \Gamma^k_{ij}\,\dot{x}^i \dot{x}^j = 0.$$</p>
+ <p>Constant speed: $\frac{d}{dt}|\gamma'|^2 = 2\langle D_t\gamma', \gamma'\rangle = 0$ by metric compatibility.</p>`,
+ remark:R`Geodesics are determined by an initial point and velocity (ODE existence/uniqueness), and they are the critical points of the energy functional among curves with fixed endpoints.`,
+ cite:"Lee, Ch. 4–5"},
+
+{id:"exp", topic:"Connections & geodesics", type:"def",
+ front:R`Define the exponential map $\exp_p$ and state its key first-order property.`,
+ back:R`<p>For $v \in T_pM$ let $\gamma_v$ be the geodesic with $\gamma_v(0)=p$, $\gamma_v'(0)=v$. Then
+ $$\exp_p(v) = \gamma_v(1),$$
+ defined on a star-shaped open neighborhood of $0 \in T_pM$.</p>
+ <p>Key property: $d(\exp_p)_0 = \mathrm{Id}_{T_pM}$ (under the canonical identification $T_0(T_pM)\cong T_pM$), so $\exp_p$ is a diffeomorphism near $0$ — this produces normal coordinates.</p>`,
+ remark:R`Rescaling: $\exp_p(tv) = \gamma_v(t)$. Radial lines through the origin in $T_pM$ map to geodesics through $p$.`,
+ cite:"Lee, Ch. 5"},
+
+{id:"gauss", topic:"Connections & geodesics", type:"thm",
+ front:R`State Gauss's Lemma — the full statement, not just the orthogonality corollary.`,
+ back:R`<p>Let $v \in T_pM$ be in the domain of $\exp_p$, and identify $T_v(T_pM) \cong T_pM$. Then for all $w \in T_pM$:
+ $$\big\langle d(\exp_p)_v(v),\; d(\exp_p)_v(w) \big\rangle = \langle v, w\rangle.$$</p>
+ <p>That is, $\exp_p$ preserves inner products of pairs of vectors <em>when one of them is radial</em>.</p>`,
+ remark:R`<b>Common misstatement:</b> "geodesic spheres are orthogonal to radial geodesics." That is only the corollary (take $w \perp v$). The full lemma is an inner-product <em>identity</em>, and the general case (including $w$ with a radial component) is what the proofs of the metric properties of $\exp_p$ actually use.`,
+ cite:"Lee, Ch. 6"},
+
+{id:"hopfrinow", topic:"Connections & geodesics", type:"thm",
+ front:R`State the Hopf–Rinow theorem: which conditions are equivalent, and what do they imply?`,
+ back:R`<p>For a connected Riemannian manifold $(M,g)$, the following are equivalent:</p>
+ <p>(1) $(M, d_g)$ is a complete metric space;<br>
+ (2) $M$ is geodesically complete (every geodesic extends to all of $\mathbb{R}$);<br>
+ (3) $\exp_p$ is defined on all of $T_pM$ for some (equivalently every) $p$;<br>
+ (4) closed bounded subsets of $M$ are compact.</p>
+ <p><b>Consequence:</b> if $M$ is complete, any two points are joined by a minimizing geodesic.</p>`,
+ remark:R`The consequence is not an equivalence: an open ball in $\mathbb{R}^n$ has minimizing geodesics between all pairs of points but is incomplete.`,
+ cite:"Lee, Ch. 6"},
+
+{id:"cut", topic:"Connections & geodesics", type:"def",
+ front:R`Define the cut time, the cut locus, and the injectivity radius.`,
+ back:R`<p>For a unit vector $v \in T_pM$ on a complete manifold, the <b>cut time</b> is
+ $$t_{\mathrm{cut}}(v) = \sup\{ b > 0 : \gamma_v|_{[0,b]} \text{ is minimizing} \}.$$</p>
+ <p>The <b>cut locus</b> $\mathrm{Cut}(p)$ is the set of points $\gamma_v(t_{\mathrm{cut}}(v))$ over unit $v$ with $t_{\mathrm{cut}}(v) < \infty$.</p>
+ <p>The <b>injectivity radius</b> is $\mathrm{inj}(p) = d\big(p, \mathrm{Cut}(p)\big) = \inf_v t_{\mathrm{cut}}(v)$; on $B(p, \mathrm{inj}(p))$, $\exp_p$ is a diffeomorphism from the corresponding ball in $T_pM$.`,
+ remark:R`A geodesic stops minimizing at the cut point for one of exactly two reasons: a conjugate point, or a second distinct minimizing geodesic to the same point.`,
+ cite:"Lee, Ch. 10"},
+
+{id:"klingenberg", topic:"Connections & geodesics", type:"thm",
+ front:R`State Klingenberg's characterization of the injectivity radius.`,
+ back:R`<p>On a complete Riemannian manifold,
+ $$\mathrm{inj}(p) = \min\Big( d_{\mathrm{conj}}(p),\; \tfrac{1}{2}\,\ell(p) \Big),$$
+ where $d_{\mathrm{conj}}(p)$ is the distance from $p$ to its first conjugate point (over all geodesics from $p$), and $\ell(p)$ is the length of the shortest nontrivial geodesic loop based at $p$.</p>`,
+ remark:R`Both terms are necessary: the flat cylinder has <em>no</em> conjugate points at all, yet finite injectivity radius, entirely because of geodesic loops.`,
+ cite:"Lee, Ch. 10"},
+
+{id:"cylinder", topic:"Connections & geodesics", type:"ex",
+ front:R`Canonical example: the flat cylinder $S^1(r) \times \mathbb{R}$. What are its curvature, conjugate points, and injectivity radius?`,
+ back:R`<p>The cylinder is flat ($\sec \equiv 0$), so by Jacobi field comparison it has <b>no conjugate points</b> anywhere.</p>
+ <p>Yet $\mathrm{inj}(p) = \pi r$ for every $p$: the circle direction gives a geodesic loop of length $2\pi r$, and Klingenberg's formula gives $\mathrm{inj} = \tfrac12 (2\pi r)$.</p>`,
+ remark:R`This is the standard witness that "no conjugate points" does <b>not</b> imply $\exp_p$ is injective — only that it is a local diffeomorphism (it is the universal covering map $\mathbb{R}^2 \to$ cylinder here).`,
+ cite:"Model example"},
+
+// ---------- Curvature ----------
+{id:"rm", topic:"Curvature", type:"def",
+ front:R`Define the curvature endomorphism $R(X,Y)Z$ and the curvature tensor $Rm$, and list the symmetries of $Rm$.`,
+ back:R`<p>$$R(X,Y)Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X,Y]} Z, \qquad Rm(X,Y,Z,W) = \langle R(X,Y)Z,\, W\rangle.$$</p>
+ <p>Symmetries:</p>
+ <p>(1) $Rm(X,Y,Z,W) = -Rm(Y,X,Z,W)$;<br>
+ (2) $Rm(X,Y,Z,W) = -Rm(X,Y,W,Z)$;<br>
+ (3) $Rm(X,Y,Z,W) = Rm(Z,W,X,Y)$ (pair symmetry);<br>
+ (4) $Rm(X,Y,Z,W) + Rm(Y,Z,X,W) + Rm(Z,X,Y,W) = 0$ (algebraic/first Bianchi).</p>`,
+ remark:R`Sign conventions differ across texts (do Carmo's $R$ is the negative of Lee's). When auditing a proof, confirm the convention <em>before</em> checking signs — most "sign errors" in comparison theory are convention mismatches.`,
+ cite:"Lee, Ch. 7"},
+
+{id:"sec", topic:"Curvature", type:"def",
+ front:R`Define the sectional curvature of a 2-plane. In what sense does it determine the whole curvature tensor?`,
+ back:R`<p>For a 2-plane $\Pi \subset T_pM$ spanned by $v, w$:
+ $$\sec(\Pi) = \frac{Rm(v,w,w,v)}{|v|^2 |w|^2 - \langle v,w\rangle^2}.$$
+ The value is independent of the chosen basis of $\Pi$.</p>
+ <p>The function $\sec$ on all 2-planes determines $Rm$ completely: two algebraic curvature tensors with the same sectional curvatures are equal (a polarization argument using the symmetries).</p>`,
+ remark:R`For an orthonormal pair, $\sec(v,w) = Rm(v,w,w,v)$. Watch argument order: with Lee's convention this is $\langle R(v,w)w, v\rangle$.`,
+ cite:"Lee, Ch. 8"},
+
+{id:"ricci", topic:"Curvature", type:"def",
+ front:R`Define the Ricci and scalar curvatures. How is $Rc(v,v)$ related to sectional curvatures for a unit vector $v$?`,
+ back:R`<p>$$Rc(v,w) = \mathrm{tr}\big( x \mapsto R(x,v)w \big) = \sum_{i=1}^{n} Rm(e_i, v, w, e_i)$$
+ for any orthonormal basis $(e_i)$, and $S = \mathrm{tr}_g\, Rc$.</p>
+ <p>If $v$ is a unit vector and $(e_1,\dots,e_{n-1},v)$ is orthonormal:
+ $$Rc(v,v) = \sum_{i=1}^{n-1} \sec(v, e_i),$$
+ i.e. $(n-1)$ times the average sectional curvature over planes containing $v$.</p>`,
+ remark:R`This averaging picture explains why Ricci hypotheses (Myers) are strictly weaker than sectional hypotheses: individual planes may have negative curvature while the average stays positive.`,
+ cite:"Lee, Ch. 7–8"},
+
+{id:"models", topic:"Curvature", type:"ex",
+ front:R`The three model spaces: state them with their sectional curvatures, and describe their geodesics.`,
+ back:R`<p>(1) Euclidean space $\mathbb{R}^n$: $\sec \equiv 0$; geodesics are straight lines.</p>
+ <p>(2) The round sphere $S^n(R)$: $\sec \equiv 1/R^2$; geodesics are great circles, closed with length $2\pi R$; antipodal points are conjugate at distance $\pi R$; $\mathrm{inj} = \pi R$.</p>
+ <p>(3) Hyperbolic space $\mathbb{H}^n(R)$: $\sec \equiv -1/R^2$; complete, simply connected, $\exp_p$ a global diffeomorphism; no conjugate points; $\mathrm{inj} = \infty$.</p>`,
+ remark:R`Every comparison theorem in Ch. 10–12 should be sanity-checked against these three spaces first. If a claimed inequality fails on $S^2$ or $\mathbb{H}^2$, the statement (or your reading of it) is wrong.`,
+ cite:"Lee, Ch. 3, 8"},
+
+{id:"killing", topic:"Curvature", type:"def",
+ front:R`Define a Killing field, and give the equivalent condition on $\nabla V$.`,
+ back:R`<p>$V$ is a <b>Killing field</b> if $\mathcal{L}_V g = 0$, equivalently if its (local) flow acts by isometries.</p>
+ <p>Equivalent pointwise condition: the total covariant derivative is antisymmetric,
+ $$\langle \nabla_X V, Y \rangle + \langle \nabla_Y V, X \rangle = 0 \quad \text{for all } X, Y.$$</p>`,
+ remark:R`The restriction of a Killing field to any geodesic is a <b>Jacobi field</b> — differentiate the variation through geodesics produced by the flow. This is the bridge between symmetry and comparison theory.`,
+ cite:"Lee, Ch. 5–6 (Killing fields), Ch. 10 (Jacobi property)"},
+
+{id:"bochner", topic:"Curvature", type:"thm",
+ front:R`State Bochner's theorem on Killing fields under nonpositive Ricci curvature.`,
+ back:R`<p>Let $M$ be a <b>compact</b> Riemannian manifold.</p>
+ <p>(1) If $Rc \le 0$, then every Killing field on $M$ is parallel.</p>
+ <p>(2) If $Rc < 0$, then $M$ admits no nontrivial Killing field; hence its isometry group is finite.</p>`,
+ remark:R`Compactness is essential — the proof integrates a Bochner identity over $M$ and needs the boundary-free integration by parts. Hyperbolic space itself (noncompact) has a huge isometry group.`,
+ cite:"Lee, Ch. 7 exercises / standard reference (verify hypotheses in your edition)"},
+
+// ---------- Jacobi fields ----------
+{id:"jacobi", topic:"Jacobi fields", type:"def",
+ front:R`State the Jacobi equation. What do Jacobi fields measure geometrically, and what is the dimension of the solution space?`,
+ back:R`<p>Along a geodesic $\gamma$, a vector field $J$ is a <b>Jacobi field</b> if
+ $$D_t^2 J + R(J, \gamma')\gamma' = 0.$$</p>
+ <p>Geometrically: $J$ is the variation field of a one-parameter family of geodesics through $\gamma$ — Jacobi fields measure the infinitesimal spreading of nearby geodesics.</p>
+ <p>The solution space is $2n$-dimensional, determined by $(J(0), D_tJ(0))$; the normal Jacobi fields vanishing at $t=0$ form an $(n-1)$-dimensional family after quotienting tangential ones.</p>`,
+ remark:R`Tangential solutions are trivial: $J(t) = (a + bt)\gamma'(t)$. All conjugate-point information lives in the normal Jacobi fields.`,
+ cite:"Lee, Ch. 10"},
+
+{id:"conjdef", topic:"Jacobi fields", type:"def",
+ front:R`Define conjugate points, and state the equivalent condition in terms of $d(\exp_p)$.`,
+ back:R`<p>$q = \gamma(b)$ is <b>conjugate</b> to $p = \gamma(0)$ along $\gamma$ if there is a nontrivial Jacobi field along $\gamma$ vanishing at both $t=0$ and $t=b$.</p>
+ <p>Equivalently: writing $q = \exp_p(bv)$ with $\gamma = \gamma_v$, the point $q$ is conjugate to $p$ along $\gamma$ iff $d(\exp_p)_{bv}$ is singular.</p>`,
+ remark:R`Conjugacy is symmetric in $p$ and $q$ (reverse the Jacobi field along the reversed geodesic), which is not obvious from the $d\exp$ formulation.`,
+ cite:"Lee, Ch. 10"},
+
+{id:"jacobimodels", topic:"Jacobi fields", type:"ex",
+ front:R`Write down the normal Jacobi fields with $J(0)=0$ along a unit-speed geodesic in the three constant-curvature models $\sec \equiv c$.`,
+ back:R`<p>With $E(t)$ parallel, unit, normal along $\gamma$, and $J(0) = 0$, $D_tJ(0) = E(0)$:
+ $$J(t) = s_c(t)\,E(t), \qquad s_c(t) = \begin{cases} \dfrac{\sin(\sqrt{c}\, t)}{\sqrt{c}} & c > 0,\\[4pt] t & c = 0,\\[4pt] \dfrac{\sinh(\sqrt{-c}\, t)}{\sqrt{-c}} & c < 0. \end{cases}$$</p>
+ <p>First conjugate point: at $t = \pi/\sqrt{c}$ when $c>0$; never when $c \le 0$.</p>`,
+ remark:R`$s_c$ is exactly the solution of the scalar Jacobi equation $u'' + cu = 0$, $u(0)=0$, $u'(0)=1$. All comparison estimates are phrased against these functions.`,
+ cite:"Lee, Ch. 10"},
+
+{id:"minconj", topic:"Jacobi fields", type:"thm",
+ front:R`How are minimization and conjugate points related? (Two directions.)`,
+ back:R`<p>(1) If $\gamma : [0,b] \to M$ is a minimizing geodesic, then $\gamma$ has no interior conjugate points (conjugate points can occur only at $t = b$).</p>
+ <p>(2) If $\gamma(t_0)$ is conjugate to $\gamma(0)$ for some $t_0 < b$, then $\gamma|_{[0,b]}$ is <b>not</b> minimizing: the index form admits a direction of strictly negative second variation, so nearby paths are shorter.</p>`,
+ remark:R`Direction (2) is where the index form earns its keep: one splices a Jacobi field vanishing at $t_0$ with the zero field and smooths the corner to get strict negativity.`,
+ cite:"Lee, Ch. 10"},
+
+{id:"indexform", topic:"Jacobi fields", type:"def",
+ front:R`Define the index form of a geodesic. What does it compute?`,
+ back:R`<p>For a unit-speed geodesic $\gamma:[0,b] \to M$ and piecewise-smooth normal fields $V, W$ along $\gamma$ vanishing at the endpoints:
+ $$I(V,W) = \int_0^b \Big( \langle D_t V, D_t W\rangle - Rm(V, \gamma', \gamma', W) \Big)\, dt.$$</p>
+ <p>It computes the second variation: for a proper variation with normal variation field $V$,
+ $$\frac{d^2}{ds^2}\Big|_{s=0} L(\Gamma_s) = I(V,V).$$</p>
+ <p>Its kernel (among such fields, suitably interpreted) consists of Jacobi fields vanishing at the endpoints.</p>`,
+ remark:R`$I(V,V) \ge 0$ for all admissible $V$ iff no interior conjugate points — this equivalence is the engine behind Bonnet–Myers and Synge.`,
+ cite:"Lee, Ch. 10"},
+
+{id:"firstvar", topic:"Jacobi fields", type:"thm",
+ front:R`State the first variation formula for arc length. What does it characterize?`,
+ back:R`<p>Let $\Gamma(s,t)$ be a variation of a unit-speed curve $\gamma:[a,b]\to M$ with variation field $V$. Then
+ $$\frac{d}{ds}\Big|_{s=0} L(\Gamma_s) = \big\langle V, \gamma' \big\rangle \Big|_a^b - \int_a^b \big\langle V,\, D_t \gamma' \big\rangle\, dt,$$
+ with additional corner terms $-\sum_i \langle V(t_i), \Delta_i \gamma'\rangle$ if $\gamma$ is only piecewise smooth.</p>
+ <p>Consequence: the critical points of length among admissible curves with fixed endpoints are exactly the (unit-speed reparametrized) geodesics.</p>`,
+ remark:R`The corner terms matter: they are what force a length-minimizing piecewise-smooth curve to have no corners.`,
+ cite:"Lee, Ch. 6, 10"},
+
+// ---------- Comparison theory ----------
+{id:"jaccompare", topic:"Comparison theory", type:"thm",
+ front:R`State the Jacobi field comparison theorem (both curvature directions), and its two headline corollaries about conjugate points.`,
+ back:R`<p>Let $\gamma$ be a unit-speed geodesic and $J$ a normal Jacobi field with $J(0) = 0$.</p>
+ <p>(1) If $\sec \le c$, then $|J(t)| \ge s_c(t)\,|D_tJ(0)|$ for all $t$ before the first zero of $s_c$.</p>
+ <p>(2) If $\sec \ge c$, then $|J(t)| \le s_c(t)\,|D_tJ(0)|$ for all $t$ before the first conjugate point.</p>
+ <p><b>Corollaries.</b> $\sec \le 0$ $\Rightarrow$ no conjugate points anywhere. $\sec \ge c > 0$ $\Rightarrow$ every geodesic has a conjugate point by time $\pi/\sqrt{c}$.</p>`,
+ remark:R`The proof is a Sturm-type ODE comparison against $u'' + cu = 0$ applied to $|J|$. Track the domain restrictions carefully — inequality (1) is only claimed up to the first zero of $s_c$, and (2) up to the first conjugate point; extending past them is a classic false step.`,
+ cite:"Lee, Ch. 11 (verify exact hypotheses in your edition)"},
+
+{id:"hesscompare", topic:"Comparison theory", type:"thm",
+ front:R`State the Hessian comparison theorem for the distance function $r = d(p, \cdot)$ under a sectional curvature bound.`,
+ back:R`<p>Let $r = d(p,\cdot)$, smooth on a punctured ball inside the cut locus, and let $X \perp \partial_r$ be a unit vector. Writing $\mathrm{ct}_c = s_c'/s_c$:</p>
+ <p>(1) If $\sec \le c$: $\;\mathrm{Hess}\, r\,(X,X) \ge \mathrm{ct}_c(r)$ (where $s_c(r) > 0$).</p>
+ <p>(2) If $\sec \ge c$: $\;\mathrm{Hess}\, r\,(X,X) \le \mathrm{ct}_c(r)$ (before conjugate/cut points).</p>
+ <p>Always: $\mathrm{Hess}\, r\,(\partial_r, \cdot) = 0$ — the radial direction is flat for $\mathrm{Hess}\,r$.</p>`,
+ remark:R`Heuristic: $\mathrm{Hess}\,r$ is the second fundamental form of geodesic spheres; lower curvature makes spheres more convex. <b>Citation caution:</b> I am confident of the statement shape but not of Lee's exact formulation and numbering — check the precise hypotheses (domain, strictness) against Ch. 11 before citing in written work.`,
+ cite:"Lee, Ch. 11 — verify precise statement"},
+
+{id:"cartanhadamard", topic:"Comparison theory", type:"thm",
+ front:R`State the Cartan–Hadamard theorem, both for simply connected manifolds and in general.`,
+ back:R`<p>Let $(M,g)$ be complete with $\sec \le 0$.</p>
+ <p>(1) For every $p$, $\exp_p : T_pM \to M$ is a smooth covering map. In particular $M$ has no conjugate points.</p>
+ <p>(2) If $M$ is additionally simply connected, then $\exp_p$ is a diffeomorphism, so $M \cong \mathbb{R}^n$; any two points are joined by a <em>unique</em> geodesic.</p>
+ <p>(3) In general, the universal cover of $M$ is diffeomorphic to $\mathbb{R}^n$; hence $\pi_k(M) = 0$ for $k \ge 2$, and $M$ is a $K(\pi_1, 1)$.</p>`,
+ remark:R`Simple connectedness is doing real work in (2): the flat torus is complete with $\sec \equiv 0$, and $\exp_p$ is a covering map but wildly non-injective.`,
+ cite:"Lee, Ch. 12"},
+
+{id:"triangle", topic:"Comparison theory", type:"thm",
+ front:R`In a Cartan–Hadamard manifold ($\sec \le 0$), state the law-of-cosines and angle comparison inequalities for geodesic triangles.`,
+ back:R`<p>Let a geodesic triangle have side lengths $a, b, c$, with $\gamma$ the angle between the sides of lengths $a$ and $b$ (opposite $c$). Then:</p>
+ <p>(1) <b>Law of cosines inequality:</b> $\;c^2 \ge a^2 + b^2 - 2ab\cos\gamma$.</p>
+ <p>(2) Each angle of the triangle is $\le$ the corresponding angle of the Euclidean comparison triangle (same side lengths in $\mathbb{R}^2$).</p>
+ <p>(3) The angle sum is $\le \pi$.</p>`,
+ remark:R`"Triangles are thinner than Euclidean." Equality throughout in the flat case. The proof route runs through convexity properties of the distance function, which come from the Hessian comparison — trace the dependency chain when auditing.`,
+ cite:"Lee, Ch. 12 (Prop. 12.10 territory in your reading)"},
+
+{id:"myers", topic:"Comparison theory", type:"thm",
+ front:R`State Myers's theorem precisely: hypothesis, diameter bound, and both topological conclusions.`,
+ back:R`<p>Let $(M,g)$ be complete and connected with
+ $$Rc \ge \frac{n-1}{R^2}\, g \qquad \text{for some } R > 0.$$
+ Then:</p>
+ <p>(1) $\mathrm{diam}(M) \le \pi R$ (with equality forcing $M = S^n(R)$, by Cheng's rigidity);</p>
+ <p>(2) $M$ is compact;</p>
+ <p>(3) $\pi_1(M)$ is finite (apply the theorem to the universal cover, which is compact, so the covering is finite-sheeted).</p>`,
+ remark:R`The hypothesis is a <b>uniform</b> positive lower bound. $Rc > 0$ alone is not enough — see the paraboloid card.`,
+ cite:"Lee, Ch. 12"},
+
+{id:"paraboloid", topic:"Comparison theory", type:"pit",
+ front:R`Counterexample: why can't Myers's theorem be weakened to $Rc > 0$ (strictly positive but not uniformly bounded below)?`,
+ back:R`<p>The paraboloid $z = x^2 + y^2$ in $\mathbb{R}^3$ with the induced metric is complete, and its Gaussian curvature satisfies $K > 0$ everywhere (so $Rc > 0$, as $n = 2$).</p>
+ <p>But $K \to 0$ at infinity, and the paraboloid is <b>noncompact</b> with infinite diameter.</p>
+ <p>So strict positivity without a uniform lower bound $Rc \ge (n-1)/R^2$ yields no compactness and no diameter bound.</p>`,
+ remark:R`Similarly $Rc \ge 0$ gives nothing here ($\mathbb{R}^n$). The decay rate matters: there are refined results for slowly decaying positive Ricci, but the clean statement genuinely needs the uniform bound.`,
+ cite:"Standard counterexample"},
+
+{id:"preissmann", topic:"Comparison theory", type:"thm",
+ front:R`State Preissmann's theorem, and give the standard corollary about the torus.`,
+ back:R`<p>Let $M$ be a <b>compact</b> Riemannian manifold with $\sec < 0$ (strictly). Then every nontrivial abelian subgroup of $\pi_1(M)$ is infinite cyclic ($\cong \mathbb{Z}$).</p>
+ <p><b>Corollary:</b> no torus $T^n$ ($n \ge 2$) admits a metric of strictly negative sectional curvature, since $\pi_1(T^n) = \mathbb{Z}^n$ is abelian but not cyclic.</p>`,
+ remark:R`Strictness is sharp: the flat torus has $\sec \equiv 0$ and $\pi_1 = \mathbb{Z}^n$. The proof uses the uniqueness of geodesics in the universal cover (Cartan–Hadamard) plus a flat-strip / axis argument for commuting deck transformations.`,
+ cite:"Lee, Ch. 12"},
+
+{id:"killinghopf", topic:"Comparison theory", type:"thm",
+ front:R`State the Killing–Hopf classification of complete manifolds of constant sectional curvature.`,
+ back:R`<p>Let $(M,g)$ be a complete, connected Riemannian $n$-manifold with constant sectional curvature $c$. Then $M$ is isometric to a quotient
+ $$\widetilde{M}/\Gamma,$$
+ where $\widetilde{M}$ is the model space — $S^n(R)$ if $c = 1/R^2$, $\mathbb{R}^n$ if $c = 0$, $\mathbb{H}^n(R)$ if $c = -1/R^2$ — and $\Gamma \subset \mathrm{Isom}(\widetilde{M})$ is a discrete subgroup acting freely (and properly discontinuously) by isometries, isomorphic to $\pi_1(M)$.</p>`,
+ remark:R`Such quotients are the <b>space forms</b>. The classification problem then becomes group theory: e.g. Bieberbach's theorems for flat compact space forms, and free finite group actions on spheres in the spherical case.`,
+ cite:"Lee, Ch. 12"},
+
+{id:"synge", topic:"Comparison theory", type:"thm",
+ front:R`State Synge's theorem (both the even- and odd-dimensional statements).`,
+ back:R`<p>Let $M$ be a compact Riemannian manifold with $\sec > 0$.</p>
+ <p>(1) If $\dim M$ is <b>even</b> and $M$ is orientable, then $M$ is simply connected.</p>
+ <p>(2) If $\dim M$ is <b>odd</b>, then $M$ is orientable.</p>`,
+ remark:R`Proof shape: a nontrivial free homotopy class contains a shortest closed geodesic; parallel transport around it fixes a normal vector (parity/orientation argument on $SO(n-1)$); the second variation in that direction is negative under $\sec > 0$, contradicting minimality. $\mathbb{RP}^2$ ($\sec>0$, even-dim, non-orientable, $\pi_1 = \mathbb{Z}/2$) shows orientability is needed in (1).`,
+ cite:"Lee, Ch. 12"},
+
+{id:"frankel", topic:"Comparison theory", type:"thm",
+ front:R`State Frankel's theorem on intersections of totally geodesic submanifolds.`,
+ back:R`<p>Let $M^n$ be a complete, connected Riemannian manifold with $\sec > 0$, and let $V_1, V_2 \subset M$ be compact, totally geodesic submanifolds with
+ $$\dim V_1 + \dim V_2 \ge n.$$
+ Then $V_1 \cap V_2 \ne \varnothing$.</p>`,
+ remark:R`Proof shape: if disjoint, take a minimizing geodesic between them; the dimension condition produces a parallel normal field tangent to both ends; second variation along it is negative by $\sec > 0$, contradicting minimality. Compare: two great subspheres of complementary dimension in $S^n$ always intersect.`,
+ cite:"Lee, Ch. 12 (problem in some editions)"},
+
+{id:"flattorus", topic:"Comparison theory", type:"ex",
+ front:R`The flat torus $T^n = \mathbb{R}^n/\mathbb{Z}^n$: which three theorems is it the sharp boundary case for?`,
+ back:R`<p>(1) <b>Cartan–Hadamard:</b> complete, $\sec \equiv 0$, so $\exp_p$ is a covering map ($\mathbb{R}^n \to T^n$) — but not injective. Simple connectedness cannot be dropped from the diffeomorphism conclusion.</p>
+ <p>(2) <b>Preissmann:</b> $\pi_1(T^n) = \mathbb{Z}^n$ is abelian and non-cyclic for $n \ge 2$, so $\sec < 0$ cannot be weakened to $\sec \le 0$.</p>
+ <p>(3) <b>Myers:</b> compact with $Rc \equiv 0$ — compactness can occur without positive Ricci; the implication only runs one way.</p>`,
+ remark:R`The flat torus and the paraboloid together kill most naive strengthenings of Ch. 12. Keep them loaded.`,
+ cite:"Model example"},
+
+{id:"cutex", topic:"Comparison theory", type:"ex",
+ front:R`Compute the cut locus and injectivity radius: (a) round sphere $S^n(R)$; (b) square flat torus $\mathbb{R}^2/\mathbb{Z}^2$.`,
+ back:R`<p>(a) $S^n(R)$: for any $p$, every unit-speed geodesic stops minimizing exactly at the antipode, so $\mathrm{Cut}(p) = \{-p\}$ and $\mathrm{inj}(p) = \pi R$. (Here the cut point is simultaneously the first conjugate point.)</p>
+ <p>(b) $T^2 = \mathbb{R}^2/\mathbb{Z}^2$, $p = [0]$: the cut locus is the image of the lines $\{x = \tfrac12\}$ and $\{y = \tfrac12\}$ — two closed geodesics meeting at the single point $[(\tfrac12,\tfrac12)]$. $\mathrm{inj}(p) = \tfrac12$. There are no conjugate points; cutting happens purely by multiple minimizers.</p>`,
+ remark:R`These are the two mechanisms of Klingenberg's dichotomy realized in their pure forms: sphere = conjugate mechanism; torus = loop/multiple-minimizer mechanism.`,
+ cite:"Model examples"},
+
+{id:"secondvar", topic:"Comparison theory", type:"thm",
+ front:R`State the second variation formula for arc length along a unit-speed geodesic (proper variation, normal variation field).`,
+ back:R`<p>Let $\gamma : [0,b] \to M$ be a unit-speed geodesic and $\Gamma$ a proper variation with variation field $V$ normal to $\gamma$. Then
+ $$\frac{d^2}{ds^2}\Big|_{s=0} L(\Gamma_s) = \int_0^b \Big( |D_t V|^2 - Rm(V, \gamma', \gamma', V) \Big) dt = I(V, V).$$</p>
+ <p>Positive curvature makes the integrand smaller — long geodesics in positive curvature acquire negative directions, which is the variational heart of Myers and Synge.</p>`,
+ remark:R`For non-normal $V$ or non-proper variations extra terms appear (tangential components, boundary terms with the transverse acceleration $D_s\partial_s\Gamma$). State the hypotheses before quoting the clean formula.`,
+ cite:"Lee, Ch. 10"},
+
+{id:"sturm", topic:"Comparison theory", type:"def",
+ front:R`Define the model functions $s_c$ and state the scalar (Sturm-type) comparison fact underlying all Jacobi comparisons.`,
+ back:R`<p>$s_c$ is the solution of $u'' + c\,u = 0$, $u(0) = 0$, $u'(0) = 1$:
+ $$s_c(t) = \frac{\sin(\sqrt{c}\,t)}{\sqrt{c}} \;(c>0), \qquad t \;(c=0), \qquad \frac{\sinh(\sqrt{-c}\,t)}{\sqrt{-c}} \;(c<0).$$</p>
+ <p><b>Sturm comparison (shape):</b> if $u'' + K(t)u = 0$ and $v'' + cv = 0$ with $u(0)=v(0)=0$, $u'(0)=v'(0)=1$, and $K(t) \le c$, then $u \ge v$ up to the first zero of $v$ (and zeros of $u$ come no earlier). Reverse inequality if $K \ge c$.</p>`,
+ remark:R`Everything in Ch. 11 is this scalar fact, dressed up: one shows $|J|$ satisfies a differential inequality against $u'' + cu = 0$ and compares.`,
+ cite:"Lee, Ch. 11"},
+
+{id:"geodloop", topic:"Comparison theory", type:"thm",
+ front:R`In a compact manifold, what does each nontrivial free homotopy class of loops contain, and why does this matter for Preissmann/Synge?`,
+ back:R`<p>In a compact Riemannian manifold, every nontrivial free homotopy class of loops contains a <b>closed geodesic of minimal length</b> in that class (direct method: minimize length over the class; compactness gives convergence).</p>
+ <p>This is the launching point for both Synge and Preissmann: one takes the shortest closed geodesic in a class and derives a contradiction (Synge: negative second variation; Preissmann: flat strip / axis analysis of commuting deck transformations).</p>`,
+ remark:R`On noncompact manifolds this fails — classes can have length infimum $0$ or unattained (cusps of hyperbolic surfaces). Compactness is not decorative in these theorems.`,
+ cite:"Lee, Ch. 12"},
+];
+
+// ============================================================
+// SPACED REPETITION (simplified SM-2)
+// verdict: 0 Reject | 1 Major revision | 2 Minor revision | 3 Accept
+// ============================================================
+const NEW_PER_DAY = 6;
+const DAY = 24*60*60*1000;
+const STORE_KEY = "riemann_deck_v1";
+
+let state = { cards:{}, lastStudyDay:null, streak:0, newToday:0, newDay:null };
+let session = { queue:[], done:0, revealed:false, tab:"review" };
+let memoryOnly = false;
+
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+
+async function loadState(){
+  try{
+    const res = await window.storage.get(STORE_KEY);
+    if(res && res.value){ state = Object.assign(state, JSON.parse(res.value)); }
+  }catch(e){ /* first run or storage unavailable */ 
+    if(typeof window.storage === "undefined") memoryOnly = true;
+  }
+  if(state.newDay !== todayStr()){ state.newDay = todayStr(); state.newToday = 0; }
+}
+async function saveState(){
+  if(memoryOnly) return;
+  try{ await window.storage.set(STORE_KEY, JSON.stringify(state)); }
+  catch(e){ console.error("save failed", e); }
+}
+
+function cardState(id){
+  if(!state.cards[id]) state.cards[id] = { reps:0, ease:2.5, interval:0, due:0, seen:false };
+  return state.cards[id];
+}
+
+function grade(id, verdict){
+  const c = cardState(id);
+  c.seen = true;
+  if(verdict === 0){            // Reject
+    c.reps = 0; c.interval = 0; c.ease = Math.max(1.3, c.ease - 0.20);
+    c.due = Date.now();         // again today
+  } else if(verdict === 1){     // Major revision
+    c.ease = Math.max(1.3, c.ease - 0.15);
+    c.interval = Math.max(1, Math.round(c.interval * 1.2)) || 1;
+    c.reps += 1; c.due = Date.now() + c.interval*DAY;
+  } else if(verdict === 2){     // Minor revision
+    c.interval = c.reps === 0 ? 1 : (c.reps === 1 ? 3 : Math.round(c.interval * c.ease));
+    c.reps += 1; c.due = Date.now() + c.interval*DAY;
+  } else {                      // Accept
+    c.ease = c.ease + 0.15;
+    c.interval = c.reps === 0 ? 3 : Math.round(c.interval * c.ease * 1.3);
+    c.reps += 1; c.due = Date.now() + c.interval*DAY;
+  }
+  // streak bookkeeping
+  const t = todayStr();
+  if(state.lastStudyDay !== t){
+    const y = new Date(Date.now()-DAY).toISOString().slice(0,10);
+    state.streak = (state.lastStudyDay === y) ? state.streak + 1 : 1;
+    state.lastStudyDay = t;
+  }
+  saveState();
+}
+
+function buildQueue(){
+  const now = Date.now();
+  const due = [], fresh = [];
+  for(const card of DECK){
+    const c = state.cards[card.id];
+    if(c && c.seen){ if(c.due <= now) due.push(card.id); }
+    else fresh.push(card.id);
+  }
+  const newAllowance = Math.max(0, NEW_PER_DAY - state.newToday);
+  session.queue = due.concat(fresh.slice(0, newAllowance));
+  session.done = 0;
+}
+
+// ============================================================
+// RENDERING
+// ============================================================
+const TYPE_META = { def:["Definition","def"], thm:["Theorem","thm"], ex:["Example","ex"], pit:["Pitfall","pit"] };
+
+function renderMath(el){
+  if(window.renderMathInElement){
+    renderMathInElement(el, {delimiters:[
+      {left:"$$", right:"$$", display:true},
+      {left:"$", right:"$", display:false}
+    ], throwOnError:false});
+  }
+}
+
+function renderStats(){
+  const now = Date.now();
+  let due=0, mastered=0;
+  for(const card of DECK){
+    const c = state.cards[card.id];
+    if(c && c.seen){
+      if(c.due <= now) due++;
+      if(c.interval >= 21) mastered++;
+    } else due = due; // unseen counted via new allowance below
+  }
+  const unseen = DECK.filter(c => !(state.cards[c.id] && state.cards[c.id].seen)).length;
+  const newAvail = Math.min(unseen, Math.max(0, NEW_PER_DAY - state.newToday));
+  document.getElementById("stats").innerHTML = `
+    <div class="stat"><b>${due + newAvail}</b><span>To review</span></div>
+    <div class="stat"><b>${newAvail}</b><span>New today</span></div>
+    <div class="stat"><b>${state.streak}</b><span>Day streak</span></div>
+    <div class="stat"><b>${mastered}</b><span>Mastered</span></div>
+    <div class="stat"><b>${DECK.length}</b><span>Deck size</span></div>`;
+}
+
+function setTab(t){
+  session.tab = t;
+  document.getElementById("tab-review").setAttribute("aria-selected", t==="review");
+  document.getElementById("tab-library").setAttribute("aria-selected", t==="library");
+  if(t==="review") renderReview(); else renderLibrary();
+}
+
+function cardHTML(card, showBack){
+  const [label, cls] = TYPE_META[card.type];
+  return `
+    <div class="badges">
+      <span class="badge ${cls}">${label}</span>
+      <span class="topic">${card.topic}</span>
+    </div>
+    <div class="front">${card.front}</div>
+    ${showBack ? `
+      <div class="back">
+        <div class="statement">${card.back}</div>
+        <div class="remark"><b>Referee's note.</b> ${card.remark}</div>
+        <div class="cite">${card.cite}</div>
+      </div>` : ``}`;
+}
+
+function renderReview(){
+  const main = document.getElementById("main");
+  if(session.queue.length === 0){
+    main.innerHTML = `
+      <div class="done">
+        <h2>Nothing left on the desk.</h2>
+        <p>All due cards are reviewed and today&rsquo;s new cards are introduced.<br>
+        Come back tomorrow — the schedule brings back exactly what you were about to forget.</p>
+        <div class="qed">&#8718;</div>
+      </div>`;
+    renderStats();
+    return;
+  }
+  const id = session.queue[0];
+  const card = DECK.find(c => c.id === id);
+  const isNew = !(state.cards[id] && state.cards[id].seen);
+  main.innerHTML = `
+    <div class="card" id="active-card">
+      ${cardHTML(card, session.revealed)}
+      ${session.revealed ? `` : `<button class="reveal-btn" onclick="doReveal()">Reveal statement</button>`}
+    </div>
+    ${session.revealed ? `
+    <div class="verdicts" role="group" aria-label="Grade this card">
+      <button class="verdict v0" onclick="doGrade(0)"><b>Reject</b><span>see it again now</span></button>
+      <button class="verdict v1" onclick="doGrade(1)"><b>Major revision</b><span>soon</span></button>
+      <button class="verdict v2" onclick="doGrade(2)"><b>Minor revision</b><span>in a few days</span></button>
+      <button class="verdict v3" onclick="doGrade(3)"><b>Accept</b><span>longer interval</span></button>
+    </div>` : ``}
+    <div class="queue-note">${session.queue.length} card${session.queue.length===1?"":"s"} in today&rsquo;s queue${isNew ? " &middot; this one is new" : ""}</div>`;
+  renderMath(document.getElementById("active-card"));
+  renderStats();
+}
+
+function doReveal(){ session.revealed = true; renderReview(); }
+
+function doGrade(v){
+  const id = session.queue.shift();
+  const wasNew = !(state.cards[id] && state.cards[id].seen);
+  grade(id, v);
+  if(wasNew) state.newToday += 1;
+  if(v === 0){
+    // reinsert a few positions later so it comes back this session
+    const pos = Math.min(3, session.queue.length);
+    session.queue.splice(pos, 0, id);
+  }
+  session.revealed = false;
+  saveState();
+  renderReview();
+}
+
+function renderLibrary(){
+  const main = document.getElementById("main");
+  const groups = {};
+  for(const card of DECK){ (groups[card.topic] = groups[card.topic] || []).push(card); }
+  let html = "";
+  for(const topic of Object.keys(groups)){
+    html += `<div class="lib-group"><h3>${topic}</h3>`;
+    for(const card of groups[topic]){
+      const c = state.cards[card.id];
+      const stateTxt = (c && c.seen)
+        ? (c.due <= Date.now() ? "due now" : `next in ${Math.max(1, Math.ceil((c.due - Date.now())/DAY))}d`)
+        : "new";
+      const [label] = TYPE_META[card.type];
+      html += `
+        <div class="lib-item">
+          <button class="lib-head" onclick="toggleLib('${card.id}')" aria-expanded="false" id="head-${card.id}">
+            <span class="lib-title">${card.front}</span>
+            <span class="lib-state">${label} &middot; ${stateTxt}</span>
+          </button>
+          <div class="lib-body" id="body-${card.id}" hidden>
+            <div class="statement">${card.back}</div>
+            <div class="remark"><b>Referee's note.</b> ${card.remark}</div>
+            <div class="cite">${card.cite}</div>
+          </div>
+        </div>`;
+    }
+    html += `</div>`;
+  }
+  main.innerHTML = html;
+  renderMath(main);
+  renderStats();
+}
+
+function toggleLib(id){
+  const body = document.getElementById("body-"+id);
+  const head = document.getElementById("head-"+id);
+  const open = body.hidden;
+  body.hidden = !open;
+  head.setAttribute("aria-expanded", String(open));
+  if(open) renderMath(body);
+}
+
+async function resetProgress(){
+  if(!confirm("Reset all scheduling progress? The deck itself is unaffected.")) return;
+  state = { cards:{}, lastStudyDay:null, streak:0, newToday:0, newDay:todayStr() };
+  try{ await window.storage.delete(STORE_KEY); }catch(e){}
+  buildQueue(); setTab("review");
+}
+
+// boot
+(async function(){
+  await loadState();
+  buildQueue();
+  const boot = () => setTab("review");
+  if(document.readyState === "complete" || document.readyState === "interactive") boot();
+  else document.addEventListener("DOMContentLoaded", boot);
+})();
+</script>
+</body>
+</html>
