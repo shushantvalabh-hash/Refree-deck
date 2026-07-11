@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Referee's Deck — Daily Riemannian Geometry</title>
+<!-- PWA / add-to-home-screen support -->
+<meta name="theme-color" content="#17233A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Referee's Deck">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2317233A'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23F6F8FA' font-family='Georgia,serif'%3E%E2%88%87%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href='data:application/manifest+json,{"name":"The Referee%27s Deck","short_name":"Referee%27s Deck","display":"standalone","background_color":"%23F6F8FA","theme_color":"%2317233A","start_url":".","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%2317233A%27/%3E%3Ctext x=%2750%27 y=%2766%27 font-size=%2752%27 text-anchor=%27middle%27 fill=%27%23F6F8FA%27 font-family=%27Georgia,serif%27%3E%E2%88%87%3C/text%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -32,7 +40,6 @@
   }
   .wrap{max-width:820px; margin:0 auto; padding:28px 20px 80px;}
 
-  /* ---------- header ---------- */
   header{margin-bottom:22px;}
   .eyebrow{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--crimson); font-weight:600;}
   h1{font-family:var(--serif); font-weight:700; font-size:clamp(28px,5vw,40px); line-height:1.1; margin:6px 0 4px;}
@@ -47,7 +54,6 @@
   .stat b{display:block; font-family:var(--serif); font-size:22px; font-weight:700;}
   .stat span{font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);}
 
-  /* ---------- tabs ---------- */
   .tabs{display:flex; gap:0; margin:26px 0 18px; border-bottom:2px solid var(--rule);}
   .tab{
     font-family:var(--sans); font-size:14px; font-weight:600; color:var(--ink-soft);
@@ -57,13 +63,12 @@
   .tab[aria-selected="true"]{color:var(--crimson); border-bottom-color:var(--crimson);}
   .tab:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
 
-  /* ---------- index card ---------- */
   .card{
     position:relative; background:var(--card); border:1px solid var(--rule);
     border-radius:8px; padding:26px 28px 26px 44px;
     box-shadow:0 2px 10px rgba(23,35,58,.06);
   }
-  .card::before{ /* the ruled index-card margin */
+  .card::before{
     content:""; position:absolute; top:0; bottom:0; left:26px;
     border-left:1px solid var(--crimson); opacity:.55;
   }
@@ -102,7 +107,6 @@
   .reveal-btn:hover{background:#0e1729;}
   .reveal-btn:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
 
-  /* ---------- verdict bar (signature) ---------- */
   .verdicts{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:22px;}
   .verdict{
     background:var(--card); border:1px solid var(--rule); border-radius:6px;
@@ -118,7 +122,6 @@
 
   .queue-note{margin-top:12px; font-size:13px; color:var(--ink-faint); text-align:center;}
 
-  /* ---------- done state ---------- */
   .done{
     text-align:center; padding:56px 24px; background:var(--card);
     border:1px solid var(--rule); border-radius:8px;
@@ -127,7 +130,6 @@
   .done p{color:var(--ink-soft); font-size:15px; line-height:1.6;}
   .done .qed{font-family:var(--serif); font-size:30px; margin-top:16px; color:var(--crimson);}
 
-  /* ---------- library ---------- */
   .lib-group{margin-bottom:26px;}
   .lib-group h3{
     font-family:var(--serif); font-size:19px; font-weight:700;
@@ -154,6 +156,31 @@
     background:none; border:none; color:var(--ink-faint); font-size:12px;
     text-decoration:underline; cursor:pointer; font-family:var(--sans);
   }
+  #save-status{margin-bottom:6px;}
+  #save-status.ok{color:var(--sage);}
+  #save-status.warn{color:var(--crimson); font-weight:600;}
+
+  .overlay{
+    position:fixed; inset:0; background:rgba(23,35,58,.45);
+    display:flex; align-items:center; justify-content:center; padding:20px; z-index:10;
+  }
+  .dialog{
+    background:var(--card); border-radius:8px; padding:20px; width:100%; max-width:520px;
+    border:1px solid var(--rule);
+  }
+  .dialog h3{font-family:var(--serif); font-size:18px; margin-bottom:8px;}
+  .dialog p{font-size:13px; color:var(--ink-soft); margin-bottom:10px; line-height:1.5;}
+  .dialog textarea{
+    width:100%; height:120px; font-family:monospace; font-size:11px;
+    border:1px solid var(--rule); border-radius:4px; padding:8px; resize:vertical;
+  }
+  .dialog-actions{display:flex; gap:8px; justify-content:flex-end; margin-top:12px;}
+  .dialog-actions button{
+    font-family:var(--sans); font-size:13px; font-weight:600; border-radius:5px;
+    padding:8px 16px; cursor:pointer; border:1px solid var(--rule); background:var(--card);
+    color:var(--ink); text-decoration:none;
+  }
+  .dialog-actions button.primary{background:var(--ink); color:#fff; border-color:var(--ink);}
 
   .katex{font-size:1.02em;}
 
@@ -186,8 +213,25 @@
   <main id="main"></main>
 
   <footer>
-    Progress is saved automatically on this device. <button onclick="resetProgress()">Reset all progress</button>
+    <div id="save-status"></div>
+    <div>
+      <button onclick="openBackup('export')">Export progress</button> &middot;
+      <button onclick="openBackup('import')">Import progress</button> &middot;
+      <button onclick="resetProgress()">Reset all progress</button>
+    </div>
   </footer>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+    <h3 id="dlg-title"></h3>
+    <p id="dlg-text"></p>
+    <textarea id="dlg-area" spellcheck="false"></textarea>
+    <div class="dialog-actions">
+      <button onclick="closeBackup()">Close</button>
+      <button class="primary" id="dlg-action" onclick="applyImport()">Import</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -260,7 +304,7 @@ const DECK = [
  front:R`State Klingenberg's characterization of the injectivity radius.`,
  back:R`<p>On a complete Riemannian manifold,
  $$\mathrm{inj}(p) = \min\Big( d_{\mathrm{conj}}(p),\; \tfrac{1}{2}\,\ell(p) \Big),$$
- where $d_{\mathrm{conj}}(p)$ is the distance from $p$ to its first conjugate point (over all geodesics from $p$), and $\ell(p)$ is the length of the shortest nontrivial geodesic loop based at $p$.</p>`,
+ where $d_{\mathrm{conj}}(p)$ is the distance from $p$ to its first conjugate point (over all geodesics from $p$), and $\ell(p)$ is the length of the shortest nontrivial geodesic loop based at $p$ (smooth except possibly at $p$ itself).</p>`,
  remark:R`Both terms are necessary: the flat cylinder has <em>no</em> conjugate points at all, yet finite injectivity radius, entirely because of geodesic loops.`,
  cite:"Lee, Ch. 10"},
 
@@ -332,7 +376,7 @@ const DECK = [
  back:R`<p>Along a geodesic $\gamma$, a vector field $J$ is a <b>Jacobi field</b> if
  $$D_t^2 J + R(J, \gamma')\gamma' = 0.$$</p>
  <p>Geometrically: $J$ is the variation field of a one-parameter family of geodesics through $\gamma$ — Jacobi fields measure the infinitesimal spreading of nearby geodesics.</p>
- <p>The solution space is $2n$-dimensional, determined by $(J(0), D_tJ(0))$; the normal Jacobi fields vanishing at $t=0$ form an $(n-1)$-dimensional family after quotienting tangential ones.</p>`,
+ <p>The solution space is $2n$-dimensional, determined by $(J(0), D_tJ(0))$. Those with $J(0) = 0$ form an $n$-dimensional space; among these, the tangential ones are spanned by $t\,\gamma'(t)$, and the ones with $D_tJ(0) \perp \gamma'$ are normal for all $t$ and form an $(n-1)$-dimensional space.</p>`,
  remark:R`Tangential solutions are trivial: $J(t) = (a + bt)\gamma'(t)$. All conjugate-point information lives in the normal Jacobi fields.`,
  cite:"Lee, Ch. 10"},
 
@@ -504,78 +548,156 @@ const DECK = [
 ];
 
 // ============================================================
+// STORAGE — works in three environments, in priority order:
+//   1. Claude artifacts (window.storage)
+//   2. Any browser (localStorage)
+//   3. Memory only (with a loud visible warning)
+// ============================================================
+const STORE_KEY = "riemann_deck_v1";
+const store = {
+  mode: "memory",
+  async init(){
+    if (typeof window.storage !== "undefined" && window.storage && typeof window.storage.get === "function"){
+      this.mode = "claude"; return;
+    }
+    try{
+      localStorage.setItem("__deck_test__", "1");
+      localStorage.removeItem("__deck_test__");
+      this.mode = "local";
+    }catch(e){ this.mode = "memory"; }
+  },
+  async get(){
+    try{
+      if(this.mode === "claude"){
+        const r = await window.storage.get(STORE_KEY);
+        return (r && r.value) ? r.value : null;
+      }
+      if(this.mode === "local") return localStorage.getItem(STORE_KEY);
+    }catch(e){ /* missing key or read failure */ }
+    return null;
+  },
+  async set(v){
+    try{
+      if(this.mode === "claude"){ await window.storage.set(STORE_KEY, v); return true; }
+      if(this.mode === "local"){ localStorage.setItem(STORE_KEY, v); return true; }
+    }catch(e){ console.error("save failed", e); }
+    return false;
+  },
+  async del(){
+    try{
+      if(this.mode === "claude"){ await window.storage.delete(STORE_KEY); }
+      else if(this.mode === "local"){ localStorage.removeItem(STORE_KEY); }
+    }catch(e){}
+  }
+};
+
+// ============================================================
+// DATES — all scheduling is in LOCAL calendar days.
+// A card with interval 1 is due tomorrow (any time), not
+// "24 hours after you graded it".
+// ============================================================
+const DAY = 24*60*60*1000;
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function dateStrOf(ts){
+  const d = new Date(ts);
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function localDayNum(ts){
+  const d = new Date(ts);
+  return Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / DAY);
+}
+function todayNum(){ return localDayNum(Date.now()); }
+
+// ============================================================
 // SPACED REPETITION (simplified SM-2)
 // verdict: 0 Reject | 1 Major revision | 2 Minor revision | 3 Accept
 // ============================================================
 const NEW_PER_DAY = 6;
-const DAY = 24*60*60*1000;
-const STORE_KEY = "riemann_deck_v1";
-
 let state = { cards:{}, lastStudyDay:null, streak:0, newToday:0, newDay:null };
-let session = { queue:[], done:0, revealed:false, tab:"review" };
-let memoryOnly = false;
-
-function todayStr(){ return new Date().toISOString().slice(0,10); }
+let session = { queue:[], revealed:false, tab:"review" };
+let lastSavedAt = null;
 
 async function loadState(){
-  try{
-    const res = await window.storage.get(STORE_KEY);
-    if(res && res.value){ state = Object.assign(state, JSON.parse(res.value)); }
-  }catch(e){ /* first run or storage unavailable */ 
-    if(typeof window.storage === "undefined") memoryOnly = true;
+  const raw = await store.get();
+  if(raw){
+    try{ state = Object.assign(state, JSON.parse(raw)); }
+    catch(e){ console.error("corrupt state", e); }
   }
+  migrate();
   if(state.newDay !== todayStr()){ state.newDay = todayStr(); state.newToday = 0; }
 }
+
+function migrate(){
+  // v1 stored absolute ms timestamps in c.due; convert to local day numbers.
+  for(const id in state.cards){
+    const c = state.cards[id];
+    if(c.due !== undefined && c.dueDay === undefined){
+      c.dueDay = localDayNum(c.due);
+      delete c.due;
+    }
+    if(c.dueDay === undefined) c.dueDay = todayNum();
+  }
+}
+
 async function saveState(){
-  if(memoryOnly) return;
-  try{ await window.storage.set(STORE_KEY, JSON.stringify(state)); }
-  catch(e){ console.error("save failed", e); }
+  const ok = await store.set(JSON.stringify(state));
+  if(ok) lastSavedAt = new Date();
+  renderSaveStatus();
 }
 
 function cardState(id){
-  if(!state.cards[id]) state.cards[id] = { reps:0, ease:2.5, interval:0, due:0, seen:false };
+  if(!state.cards[id]) state.cards[id] = { reps:0, ease:2.5, interval:0, dueDay:todayNum(), seen:false };
   return state.cards[id];
 }
 
 function grade(id, verdict){
   const c = cardState(id);
+  const T = todayNum();
   c.seen = true;
   if(verdict === 0){            // Reject
     c.reps = 0; c.interval = 0; c.ease = Math.max(1.3, c.ease - 0.20);
-    c.due = Date.now();         // again today
+    c.dueDay = T;               // again today
   } else if(verdict === 1){     // Major revision
     c.ease = Math.max(1.3, c.ease - 0.15);
     c.interval = Math.max(1, Math.round(c.interval * 1.2)) || 1;
-    c.reps += 1; c.due = Date.now() + c.interval*DAY;
+    c.reps += 1; c.dueDay = T + c.interval;
   } else if(verdict === 2){     // Minor revision
     c.interval = c.reps === 0 ? 1 : (c.reps === 1 ? 3 : Math.round(c.interval * c.ease));
-    c.reps += 1; c.due = Date.now() + c.interval*DAY;
+    c.reps += 1; c.dueDay = T + c.interval;
   } else {                      // Accept
     c.ease = c.ease + 0.15;
     c.interval = c.reps === 0 ? 3 : Math.round(c.interval * c.ease * 1.3);
-    c.reps += 1; c.due = Date.now() + c.interval*DAY;
+    c.reps += 1; c.dueDay = T + c.interval;
   }
-  // streak bookkeeping
+  // streak bookkeeping (local dates)
   const t = todayStr();
   if(state.lastStudyDay !== t){
-    const y = new Date(Date.now()-DAY).toISOString().slice(0,10);
+    const y = dateStrOf(Date.now() - DAY);
     state.streak = (state.lastStudyDay === y) ? state.streak + 1 : 1;
     state.lastStudyDay = t;
   }
-  saveState();
+}
+
+function effectiveStreak(){
+  // A streak from three days ago is not a live streak; show 0 unless
+  // the last study day is today or yesterday.
+  const t = todayStr(), y = dateStrOf(Date.now() - DAY);
+  return (state.lastStudyDay === t || state.lastStudyDay === y) ? state.streak : 0;
 }
 
 function buildQueue(){
-  const now = Date.now();
+  const T = todayNum();
   const due = [], fresh = [];
   for(const card of DECK){
     const c = state.cards[card.id];
-    if(c && c.seen){ if(c.due <= now) due.push(card.id); }
+    if(c && c.seen){ if(c.dueDay <= T) due.push(card.id); }
     else fresh.push(card.id);
   }
   const newAllowance = Math.max(0, NEW_PER_DAY - state.newToday);
   session.queue = due.concat(fresh.slice(0, newAllowance));
-  session.done = 0;
 }
 
 // ============================================================
@@ -592,22 +714,34 @@ function renderMath(el){
   }
 }
 
+function renderSaveStatus(){
+  const el = document.getElementById("save-status");
+  if(store.mode === "memory"){
+    el.className = "warn";
+    el.textContent = "⚠ This browser is blocking storage — progress will NOT survive closing the app. Use Export to back up, or open the app at your github.io address.";
+  } else {
+    el.className = "ok";
+    const where = store.mode === "claude" ? "in Claude" : "in this browser";
+    el.textContent = "Progress saved " + where + (lastSavedAt ? " ✓ " + lastSavedAt.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}) : " ✓");
+  }
+}
+
 function renderStats(){
-  const now = Date.now();
+  const T = todayNum();
   let due=0, mastered=0;
   for(const card of DECK){
     const c = state.cards[card.id];
     if(c && c.seen){
-      if(c.due <= now) due++;
+      if(c.dueDay <= T) due++;
       if(c.interval >= 21) mastered++;
-    } else due = due; // unseen counted via new allowance below
+    }
   }
   const unseen = DECK.filter(c => !(state.cards[c.id] && state.cards[c.id].seen)).length;
   const newAvail = Math.min(unseen, Math.max(0, NEW_PER_DAY - state.newToday));
   document.getElementById("stats").innerHTML = `
     <div class="stat"><b>${due + newAvail}</b><span>To review</span></div>
     <div class="stat"><b>${newAvail}</b><span>New today</span></div>
-    <div class="stat"><b>${state.streak}</b><span>Day streak</span></div>
+    <div class="stat"><b>${effectiveStreak()}</b><span>Day streak</span></div>
     <div class="stat"><b>${mastered}</b><span>Mastered</span></div>
     <div class="stat"><b>${DECK.length}</b><span>Deck size</span></div>`;
 }
@@ -676,7 +810,6 @@ function doGrade(v){
   grade(id, v);
   if(wasNew) state.newToday += 1;
   if(v === 0){
-    // reinsert a few positions later so it comes back this session
     const pos = Math.min(3, session.queue.length);
     session.queue.splice(pos, 0, id);
   }
@@ -687,6 +820,7 @@ function doGrade(v){
 
 function renderLibrary(){
   const main = document.getElementById("main");
+  const T = todayNum();
   const groups = {};
   for(const card of DECK){ (groups[card.topic] = groups[card.topic] || []).push(card); }
   let html = "";
@@ -695,7 +829,7 @@ function renderLibrary(){
     for(const card of groups[topic]){
       const c = state.cards[card.id];
       const stateTxt = (c && c.seen)
-        ? (c.due <= Date.now() ? "due now" : `next in ${Math.max(1, Math.ceil((c.due - Date.now())/DAY))}d`)
+        ? (c.dueDay <= T ? "due now" : `next in ${c.dueDay - T}d`)
         : "new";
       const [label] = TYPE_META[card.type];
       html += `
@@ -727,18 +861,70 @@ function toggleLib(id){
   if(open) renderMath(body);
 }
 
+// ============================================================
+// BACKUP — export/import progress as a copyable code
+// ============================================================
+let dlgMode = null;
+function openBackup(mode){
+  dlgMode = mode;
+  const overlay = document.getElementById("overlay");
+  const title = document.getElementById("dlg-title");
+  const text = document.getElementById("dlg-text");
+  const area = document.getElementById("dlg-area");
+  const action = document.getElementById("dlg-action");
+  overlay.hidden = false;
+  if(mode === "export"){
+    title.textContent = "Export progress";
+    text.textContent = "Copy this code and keep it anywhere (notes app, email to yourself). Paste it into Import on any device to restore your schedule.";
+    area.value = JSON.stringify(state);
+    area.readOnly = true;
+    action.style.display = "none";
+    area.focus(); area.select();
+  } else {
+    title.textContent = "Import progress";
+    text.textContent = "Paste a previously exported code below. This replaces the schedule on this device.";
+    area.value = "";
+    area.readOnly = false;
+    action.style.display = "";
+    area.focus();
+  }
+}
+function closeBackup(){ document.getElementById("overlay").hidden = true; }
+async function applyImport(){
+  const area = document.getElementById("dlg-area");
+  try{
+    const parsed = JSON.parse(area.value.trim());
+    if(typeof parsed !== "object" || parsed === null || typeof parsed.cards !== "object"){
+      throw new Error("not a progress code");
+    }
+    state = Object.assign({ cards:{}, lastStudyDay:null, streak:0, newToday:0, newDay:null }, parsed);
+    migrate();
+    if(state.newDay !== todayStr()){ state.newDay = todayStr(); state.newToday = 0; }
+    await saveState();
+    buildQueue();
+    closeBackup();
+    setTab("review");
+  }catch(e){
+    alert("That code could not be read. Make sure you pasted the full exported text.");
+  }
+}
+
 async function resetProgress(){
   if(!confirm("Reset all scheduling progress? The deck itself is unaffected.")) return;
   state = { cards:{}, lastStudyDay:null, streak:0, newToday:0, newDay:todayStr() };
-  try{ await window.storage.delete(STORE_KEY); }catch(e){}
+  await store.del();
+  lastSavedAt = null;
   buildQueue(); setTab("review");
+  renderSaveStatus();
 }
 
 // boot
 (async function(){
+  await store.init();
   await loadState();
+  await saveState();   // establishes save status indicator immediately
   buildQueue();
-  const boot = () => setTab("review");
+  const boot = () => { setTab("review"); renderSaveStatus(); };
   if(document.readyState === "complete" || document.readyState === "interactive") boot();
   else document.addEventListener("DOMContentLoaded", boot);
 })();
